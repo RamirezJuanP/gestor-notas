@@ -30,6 +30,28 @@ def registrar_ingreso():
     print(f"Estudiante {nombre} registrado correctamente.")
 
 
+def registrar_nota():
+    nombre = input("Nombre del estudiante: ").strip()
+    estudiante = buscar_estudiante(nombre)
+
+    if estudiante is None:
+        print("El estudiante no está registrado.")
+        return
+
+    try:
+        nota = float(input("Nota (0 a 5): "))
+    except ValueError:
+        print("Debe ingresar un número válido.")
+        return
+
+    if nota < 0 or nota > 5:
+        print("La nota debe estar entre 0 y 5.")
+        return
+
+    estudiante["notas"].append(nota)
+    print("Nota registrada correctamente.")
+
+
 while True:
     menu()
     opcion = input("Seleccione una opción: ")
@@ -38,6 +60,9 @@ while True:
         case "1":
             print("\nRegistrar ingreso\n")
             registrar_ingreso()
+        case "2":
+            print("\nRegistrar nota\n")
+            registrar_nota()
         case "4":
             print("\nSaliendo del programa...")
             break
