@@ -52,6 +52,29 @@ def registrar_nota():
     print("Nota registrada correctamente.")
 
 
+def ver_promedio():
+    if len(estudiantes) == 0:
+        print("No hay estudiantes registrados.")
+        return
+
+    for estudiante in estudiantes:
+        notas = estudiante["notas"]
+        print(f"Estudiante: {estudiante['nombre']}")
+        print(f"Notas: {notas}")
+
+        if len(notas) == 0:
+            print("Promedio: sin notas")
+        else:
+            promedio = sum(notas) / len(notas)
+            if promedio >= 3:
+                estado = "Aprueba"
+            else:
+                estado = "No aprueba"
+            print(f"Promedio: {promedio:.2f} - {estado}")
+
+        print("----------------------------")
+
+
 while True:
     menu()
     opcion = input("Seleccione una opción: ")
@@ -63,6 +86,9 @@ while True:
         case "2":
             print("\nRegistrar nota\n")
             registrar_nota()
+        case "3":
+            print("\nVer promedio\n")
+            ver_promedio()
         case "4":
             print("\nSaliendo del programa...")
             break
